@@ -5,27 +5,25 @@ This document explains **what the generator produces**, **how it works**, and **
 ---
 
 ## Table of Contents
-
-1. [[What this is](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#what-this-is)](#what-this-is)
-2. [[Quick start](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#quick-start)](#quick-start)
-3. [[The big idea (why it’s fast)](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#the-big-idea-why-its-fast)](#the-big-idea-why-its-fast)
-4. [[Core concepts & attributes](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#core-concepts--attributes)](#core-concepts--attributes)
-
-   * [`[DeepComparable]` root marker](#deepcomparable-root-marker)
-   * [`[DeepCompare]` per-member / per-type rules](#deepcompare-per-member--per-type-rules)
-   * `CompareKind` (Deep / Shallow / Reference / Skip)
-   * `ComparisonOptions` & `ComparisonContext`
-5. [[What gets generated](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#what-gets-generated)](#what-gets-generated)
-6. [[How members are picked & ordered](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#how-members-are-picked--ordered)](#how-members-are-picked--ordered)
-7. [[How comparisons work by type](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#how-comparisons-work-by-type)](#how-comparisons-work-by-type)
-8. [[Unordered collections & keys](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#unordered-collections--keys)](#unordered-collections--keys)
-9. [Polymorphism & `object`-typed members](#polymorphism--object-typed-members)
-10. [[Cycle detection](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#cycle-detection)](#cycle-detection)
-11. [[Custom equality comparers](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#custom-equality-comparers)](#custom-equality-comparers)
-12. [[Performance notes & trade‑offs](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#performance-notes--trade-offs)](#performance-notes--trade-offs)
-13. [[File-by-file tour](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#file-by-file-tour)](#file-by-file-tour)
-14. [[Recipes](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#recipes)](#recipes)
-15. [[Gotchas & limits](https://chatgpt.com/c/68c748c0-53e8-832d-9ba8-df0be59334f3?model=gpt-5#gotchas--limits)](#gotchas--limits)
+1. [What this is](#what-this-is)  
+2. [Quick start](#quick-start)  
+3. [The big idea (why it’s fast)](#the-big-idea-why-its-fast)  
+4. [Core concepts & attributes](#core-concepts--attributes)  
+   - [`[DeepComparable]` root marker](#deepcomparable-root-marker)  
+   - [`[DeepCompare]` per-member / per-type rules](#deepcompare-per-member--per-type-rules)  
+   - [CompareKind (Deep / Shallow / Reference / Skip)](#comparekind)  
+   - [ComparisonOptions & ComparisonContext](#comparisonoptions--comparisoncontext)  
+5. [What gets generated](#what-gets-generated)  
+6. [How members are picked & ordered](#how-members-are-picked--ordered)  
+7. [How comparisons work by type](#how-comparisons-work-by-type)  
+8. [Unordered collections & keys](#unordered-collections--keys)  
+9. [Polymorphism & `object`-typed members](#polymorphism--object-typed-members)  
+10. [Cycle detection](#cycle-detection)  
+11. [Custom equality comparers](#custom-equality-comparers)  
+12. [Performance notes & trade-offs](#performance-notes--trade-offs)  
+13. [File-by-file tour](#file-by-file-tour)  
+14. [Recipes](#recipes)  
+15. [Gotchas & limits](#gotchas--limits)
 
 ---
 
